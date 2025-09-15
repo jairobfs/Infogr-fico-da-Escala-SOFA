@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico da Escala SOFA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Narrative Structure Plan: The infographic follows a logical narrative to educate the viewer. It starts with a high-level hook ("What is SOFA?"), immediately establishing the topic. It then breaks down the core components—the six organ systems—in a detailed, grid-based section for easy comparison. Next, it synthesizes this information by showing the clinical significance through a mortality risk chart, connecting the score to patient outcomes. Finally, it illustrates the practical application with a simple process flow, grounding the concept in a clinical context. This top-down approach (from concept to components to consequences to application) is the most effective way to teach a complex medical scoring system. -->
+    <!-- Visualization & Content Choices: 1. Header Stat (6 Systems): Goal: Inform. Viz: Single Big Number. Justification: A strong, simple hook. Method: Styled HTML. 2. Six Organ Systems: Goal: Organize. Viz: Content Cards in a Grid. Justification: The clearest way to present and compare the detailed criteria for six parallel categories. Method: Styled HTML with Tailwind. 3. Mortality Risk: Goal: Compare. Viz: Bar Chart. Justification: A bar chart provides the most dramatic and instantly understandable visualization of how mortality risk increases with the score. Method: Chart.js (Canvas). 4. Clinical Workflow: Goal: Organize. Viz: Flow Chart. Justification: A visual representation of a process is more intuitive than a text list. Method: Structured HTML/CSS with Tailwind, using flexbox and Unicode arrows. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F2F2F2;
+            color: #231F20;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #005A9E;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+            padding: 1rem;
+            background-color: #fff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .score-item:last-child {
+            border-bottom: none;
+        }
+        .score-points {
+            font-weight: 700;
+            color: #0077C0;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-5xl">
+
+        <header class="text-center my-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#005A9E]">COMPREENDENDO A ESCALA SOFA</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Uma visão detalhada sobre a Avaliação Sequencial de Falência Orgânica, uma ferramenta vital na avaliação de pacientes críticos.</p>
+        </header>
+
+        <section class="my-12">
+            <div class="card p-8 text-center">
+                <h2 class="text-2xl font-bold text-[#0077C0]">O que é a Escala SOFA?</h2>
+                <p class="mt-2 text-gray-700">A pontuação SOFA (Sequential Organ Failure Assessment) é um sistema objetivo utilizado em Unidades de Terapia Intensiva (UTI) para quantificar o grau de disfunção de múltiplos órgãos. Ela avalia seis sistemas orgânicos principais, atribuindo uma pontuação de 0 (normal) a 4 (falência grave) para cada um.</p>
+                <div class="mt-6">
+                    <span class="text-8xl font-extrabold text-[#00A1E4]">6</span>
+                    <span class="block text-2xl font-bold text-[#005A9E] mt-2">Sistemas Orgânicos Avaliados</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-16">
+            <h2 class="section-title">Os Seis Sistemas da Escala SOFA</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">🫁</span>Respiratório</h3>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: PaO₂/FiO₂ (mmHg)</p>
+                        <div class="score-item"><span>≥ 400</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>&lt; 400</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>&lt; 300</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>&lt; 200 (com suporte ventilatório)</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>&lt; 100 (com suporte ventilatório)</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">🩸</span>Coagulação</h3>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: Plaquetas (x10³/µL)</p>
+                        <div class="score-item"><span>≥ 150</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>&lt; 150</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>&lt; 100</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>&lt; 50</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>&lt; 20</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">🧡</span>Hepático</h3>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: Bilirrubina (mg/dL)</p>
+                        <div class="score-item"><span>&lt; 1.2</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>1.2 - 1.9</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>2.0 - 5.9</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>6.0 - 11.9</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>≥ 12.0</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">❤️</span>Cardiovascular</h3>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: Pressão Arterial Média (PAM) ou uso de vasopressores</p>
+                        <div class="score-item"><span>PAM ≥ 70 mmHg</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>PAM &lt; 70 mmHg</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>Dopamina ≤ 5 ou Dobutamina</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>Dopamina > 5 ou Nor/Epi ≤ 0.1</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>Dopamina > 15 ou Nor/Epi > 0.1</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">🧠</span>SNC</h3>
+                    <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: Escala de Coma de Glasgow</p>
+                        <div class="score-item"><span>15</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>13 - 14</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>10 - 12</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>6 - 9</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>&lt; 6</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#0077C0] mb-4 flex items-center"><span class="text-3xl mr-3">💧</span>Renal</h3>
+                     <div class="text-sm">
+                        <p class="font-semibold mb-2 text-gray-800">Parâmetro: Creatinina (mg/dL) ou Débito Urinário</p>
+                        <div class="score-item"><span>&lt; 1.2</span><span class="score-points">0</span></div>
+                        <div class="score-item"><span>1.2 - 1.9</span><span class="score-points">1</span></div>
+                        <div class="score-item"><span>2.0 - 3.4</span><span class="score-points">2</span></div>
+                        <div class="score-item"><span>3.5 - 4.9 ou &lt;500 mL/dia</span><span class="score-points">3</span></div>
+                        <div class="score-item"><span>≥ 5.0 ou &lt;200 mL/dia</span><span class="score-points">4</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="my-16">
+            <h2 class="section-title">Interpretando a Pontuação SOFA</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">A pontuação total (0-24) e, mais importante, a sua variação ao longo do tempo, são indicadores prognósticos poderosos. Um aumento na pontuação está associado a um pior desfecho clínico.</p>
+            <div class="chart-container">
+                <canvas id="mortalityChart"></canvas>
+            </div>
+             <p class="text-center text-xs text-gray-500 mt-4">*As taxas de mortalidade são aproximadas e podem variar entre populações de pacientes.</p>
+        </section>
+
+        <section class="my-16">
+            <h2 class="section-title">Aplicação Clínica do SOFA</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">A escala SOFA é integrada ao fluxo de trabalho da UTI para monitorar a evolução do paciente e auxiliar na tomada de decisões terapêuticas.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <div class="card p-4 text-center w-full md:w-1/4">
+                    <p class="font-bold text-[#0077C0]">1. Admissão na UTI</p>
+                    <p class="text-sm text-gray-600">Cálculo inicial do SOFA para estabelecer a linha de base.</p>
+                </div>
+                <div class="text-4xl font-bold text-[#00A1E4] transform rotate-90 md:rotate-0">→</div>
+                <div class="card p-4 text-center w-full md:w-1/4">
+                    <p class="font-bold text-[#0077C0]">2. Reavaliação</p>
+                    <p class="text-sm text-gray-600">Recálculo a cada 24-48 horas para identificar tendências.</p>
+                </div>
+                 <div class="text-4xl font-bold text-[#00A1E4] transform rotate-90 md:rotate-0">→</div>
+                <div class="card p-4 text-center w-full md:w-1/4">
+                    <p class="font-bold text-[#0077C0]">3. Guia Terapêutico</p>
+                    <p class="text-sm text-gray-600">A piora da pontuação pode indicar a necessidade de intensificar o suporte.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-300">
+            <p class="text-sm text-gray-500">Este infográfico é uma ferramenta educacional e não substitui o julgamento clínico profissional.</p>
+        </footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('mortalityChart').getContext('2d');
+        const mortalityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['0-6', '7-9', '10-12', '13-15', '>15'],
+                datasets: [{
+                    label: 'Risco de Mortalidade Aproximado (%)',
+                    data: [10, 25, 50, 75, 95],
+                    backgroundColor: [
+                        '#00A1E4',
+                        '#0080C0',
+                        '#006AB0',
+                        '#005A9E',
+                        '#231F20'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: '#e2e8f0'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Risco de Mortalidade vs. Pontuação SOFA',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        color: '#005A9E',
+                        padding: {
+                            bottom: 20
+                        }
+                    },
+                    tooltip: {
+                         callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return 'Pontuação SOFA: ' + label.join(' ');
+                                } else {
+                                  return 'Pontuação SOFA: ' + label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
